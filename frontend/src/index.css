@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0f1117;
+  --color-surface-2: #181a24;
+  --color-surface-3: #222533;
+  --color-border: #2e3348;
+  --color-text: #e8eaf0;
+  --color-text-dim: #9097b0;
+  --color-accent: #6c5ce7;
+  --color-accent-hover: #7f70f0;
+  --color-success: #00cec9;
+  --color-warning: #fdcb6e;
+  --color-danger: #e17055;
+
+  --color-light-surface: #f8f9fc;
+  --color-light-surface-2: #ffffff;
+  --color-light-surface-3: #eef0f6;
+  --color-light-border: #d4d8e8;
+  --color-light-text: #1a1d2e;
+  --color-light-text-dim: #6b7394;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .light body, body.light {
+    background: var(--color-light-surface);
+    color: var(--color-light-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.light .card {
+  background: var(--color-light-surface-2);
+  border-color: var(--color-light-border);
+}
+.light .card-alt {
+  background: var(--color-light-surface-3);
+}
+.light .text-dim {
+  color: var(--color-light-text-dim);
+}
+.light .border-theme {
+  border-color: var(--color-light-border);
+}
+.light .surface-2 {
+  background: var(--color-light-surface-2);
+}
+.light .surface-3 {
+  background: var(--color-light-surface-3);
+}
+.light .bg-surface-2, .light [class*="bg-surface-2"] {
+  background: var(--color-light-surface-2);
+}
+.light .bg-surface-3, .light [class*="bg-surface-3"] {
+  background: var(--color-light-surface-3);
+}
+.light .bg-surface {
+  background: var(--color-light-surface);
+}
+.light .border-border {
+  border-color: var(--color-light-border);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface-2) 0%, var(--color-surface-3) 50%, var(--color-surface-2) 100%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

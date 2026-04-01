@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - lead-data:/app/data
+    environment:
+      - RLE_DATABASE_URL=sqlite+aiosqlite:///./data/leads_v2.db
+      # Optional: Reddit API credentials for higher rate limits
+      # - RLE_REDDIT_CLIENT_ID=your_client_id
+      # - RLE_REDDIT_CLIENT_SECRET=your_client_secret
+      # Optional: Discord webhook for notifications
+      # - RLE_DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
+      # Optional: Email notifications (requires SMTP)
+      # - RLE_EMAIL_SMTP_HOST=smtp.gmail.com
+      # - RLE_EMAIL_SMTP_PORT=587
+      # - RLE_EMAIL_SMTP_USER=you@gmail.com
+      # - RLE_EMAIL_SMTP_PASS=your_app_password
+      # - RLE_EMAIL_FROM=you@gmail.com
+      # - RLE_EMAIL_TO=you@gmail.com
+      # Optional: Auto-scrape interval
+      # - RLE_SCRAPE_INTERVAL_MINUTES=60
+      # - RLE_NOTIFY_MIN_SCORE=60
+    restart: unless-stopped
+
+volumes:
+  lead-data:
